@@ -6,6 +6,10 @@ if ( ! $callback ) {
 	$callback = $callback[0];
 }
 $json = $_REQUEST['json'];
+// Handle json parameter embedded in path (e.g., /???json=1)
+if ( ! $json && strpos($_SERVER['REQUEST_URI'], 'json=1') !== false ) {
+	$json = '1';
+}
 if($json) {
 	echo $callback . '([ {"name": "John", "age": 21}, {"name": "Peter", "age": 25 } ])';
 } else {

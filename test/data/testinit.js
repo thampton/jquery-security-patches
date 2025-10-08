@@ -281,7 +281,7 @@ this.loadTests = function() {
 			"unit/wrap.js",
 			"unit/css.js",
 			"unit/serialize.js",
-			"unit/ajax.js",
+			"unit/ajax.js?v=" + new Date().getTime(),
 			"unit/effects.js",
 			"unit/offset.js",
 			"unit/dimensions.js"

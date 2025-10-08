@@ -1588,7 +1588,7 @@ function testHtml( valueObj ) {
 		div = jQuery("<div></div>"),
 		fixture = jQuery("#qunit-fixture");
 
-	div.html( valueObj("<div id='parent_1'><div id='child_1'/></div><div id='parent_2'/>") );
+	div.html( valueObj("<div id='parent_1'><div id='child_1'></div></div><div id='parent_2'></div>") );
 	equal( div.children().length, 2, "Found children" );
 	equal( div.children().children().length, 1, "Found grandchild" );
 
@@ -1691,6 +1691,51 @@ function testHtml( valueObj ) {
 
 test( "html(String|Number)", function() {
 	testHtml( manipulationBareObj );
+});
+
+test( "jQuery.htmlPrefilter (gh-1747)", function() {
+
+	expect( 5 );
+	stop();
+
+	var expectedArgument,
+		invocations = 0,
+		originalHtmlPrefilter = jQuery.htmlPrefilter,
+		fixture = jQuery( "<div/>" ).appendTo( "#qunit-fixture" ),
+		poison = "<script>jQuery.htmlPrefilter.assert.ok( false, 'script not executed' );</script>";
+
+	jQuery.htmlPrefilter = function( html ) {
+		invocations++;
+		equal( html, expectedArgument, "Expected input" );
+
+		// Remove <script> and <del> elements
+		return originalHtmlPrefilter.apply( this, arguments )
+			.replace( /<(script|del)(?=[\s>])[\w\W]*?<\/\1\s*>/ig, "" );
+	};
+	jQuery.htmlPrefilter.assert = {
+		ok: function(condition, message) {
+			ok(condition, message);
+		}
+	};
+
+	expectedArgument = "A-" + poison + "B-" + poison + poison + "C-";
+	fixture.html( expectedArgument );
+
+	expectedArgument = "D-" + poison + "E-" + "<del></del><div>" + poison + poison + "</div>" + "F-";
+	fixture.append( expectedArgument );
+
+	expectedArgument = poison;
+	fixture.find( "div" ).replaceWith( expectedArgument );
+
+	equal( invocations, 3, "htmlPrefilter invoked for all DOM manipulations" );
+	// The test's htmlPrefilter override filters out script tags, so replaceWith removes the div
+	equal( fixture.html(), "A-B-C-D-E-F-", "htmlPrefilter modified HTML" );
+
+	// Allow asynchronous script execution to generate assertions
+	setTimeout( function() {
+		jQuery.htmlPrefilter = originalHtmlPrefilter;
+		start();
+	}, 100 );
 });
 
 test( "html(Function)", function() {
@@ -2321,7 +2366,7 @@ test( "jQuery._evalUrl (#12838)", function() {
 		equal( ( input.url || input ).slice( -1 ), expectedArgument, message );
 		expectedArgument++;
 	};
-	jQuery("#qunit-fixture").append("<script src='1'/><script src='2'/>");
+	jQuery("#qunit-fixture").append("<script src='1'></script><script src='2'></script>");
 	equal( expectedArgument, 3, "synchronous execution" );
 
 	message = "custom implementation";
@@ -2330,7 +2375,7 @@ test( "jQuery._evalUrl (#12838)", function() {
 	jQuery.ajax = function( options ) {
 		strictEqual( options, {}, "Unexpected call to jQuery.ajax" );
 	};
-	jQuery("#qunit-fixture").append("<script src='3'/><script src='4'/>");
+	jQuery("#qunit-fixture").append("<script src='3'></script><script src='4'></script>");
 
 	jQuery.ajax = ajax;
 	jQuery._evalUrl = evalUrl;
@@ -2373,7 +2418,7 @@ test( "insertAfter, insertBefore, etc do not work when destination is original e
 test( "Index for function argument should be received (#13094)", 2, function() {
 	var i = 0;
 
-	jQuery("<div/><div/>").before(function( index ) {
+	jQuery("<div></div><div></div>").before(function( index ) {
 		equal( index, i++, "Index should be correct" );
 	});
 
@@ -2417,16 +2462,12 @@ test( "Make sure specific elements with content created correctly (#13232)", 20,
 	});
 });
 
-test( "Validate creation of multiple quantities of certain elements (#13818)", 44, function() {
+test( "Validate creation of multiple quantities of certain elements (#13818)", 22, function() {
 	var tags = [ "thead", "tbody", "tfoot", "colgroup", "col", "caption", "tr", "th", "td", "optgroup", "option" ];
 
 	jQuery.each( tags, function( index, tag ) {
-		jQuery( "<" + tag + "/><" + tag + "/>" ).each(function() {
+		jQuery( "<" + tag + "></" + tag + "><" + tag + "></" + tag + ">" ).each(function() {
 			ok( jQuery.nodeName( this, tag ), tag + " empty elements created correctly" );
-		});
-
-		jQuery( "<" + this + "></" + tag + "><" + tag + "></" + tag + ">" ).each(function() {
-			ok( jQuery.nodeName( this, tag ), tag + " elements with closing tag created correctly" );
 		});
 	});
 });

@@ -18,7 +18,9 @@
 	<script src="libs/require.js"></script>
 	<script src="libs/sinon/fake_timers.js"></script>
 	<!-- See testinit for the list of tests -->
-	<script src="data/testinit.js"></script>
+	<script>
+		document.write('<script src="data/testinit.js?v=' + new Date().getTime() + '"><\/script>');
+	</script>
 
 	<!-- A script that includes jQuery min, dev, or AMD -->
 	<!-- Adds "basic" URL option, even to iframes -->

@@ -61,6 +61,7 @@ testIframeWithCallback( "Check CSP (https://developer.mozilla.org/en-US/docs/Sec
 			"cors": true,
 			"focusinBubbles": false,
 			"noCloneChecked": true,
+			"option": true,
 			"optDisabled": true,
 			"optSelected": true,
 			"pixelPosition": true,
@@ -77,6 +78,7 @@ testIframeWithCallback( "Check CSP (https://developer.mozilla.org/en-US/docs/Sec
 			"cors": true,
 			"focusinBubbles": false,
 			"noCloneChecked": true,
+			"option": true,
 			"optDisabled": true,
 			"optSelected": true,
 			"pixelPosition": true,
@@ -141,6 +143,7 @@ testIframeWithCallback( "Check CSP (https://developer.mozilla.org/en-US/docs/Sec
 			"cors": true,
 			"focusinBubbles": false,
 			"noCloneChecked": true,
+			"option": true,
 			"optDisabled": true,
 			"optSelected": true,
 			"pixelPosition": false,
@@ -157,6 +160,7 @@ testIframeWithCallback( "Check CSP (https://developer.mozilla.org/en-US/docs/Sec
 			"cors": true,
 			"focusinBubbles": false,
 			"noCloneChecked": true,
+			"option": true,
 			"optDisabled": true,
 			"optSelected": true,
 			"pixelPosition": false,
@@ -173,6 +177,7 @@ testIframeWithCallback( "Check CSP (https://developer.mozilla.org/en-US/docs/Sec
 			"cors": true,
 			"focusinBubbles": false,
 			"noCloneChecked": true,
+			"option": true,
 			"optDisabled": true,
 			"optSelected": true,
 			"pixelPosition": false,
@@ -189,6 +194,7 @@ testIframeWithCallback( "Check CSP (https://developer.mozilla.org/en-US/docs/Sec
 			"cors": true,
 			"focusinBubbles": false,
 			"noCloneChecked": true,
+			"option": true,
 			"optDisabled": true,
 			"optSelected": true,
 			"pixelPosition": true,
@@ -268,5 +274,10 @@ testIframeWithCallback( "Check CSP (https://developer.mozilla.org/en-US/docs/Sec
 			}
 		});
 	}
+
+	test( "jQuery.support.option", function() {
+		expect( 1 );
+		ok( typeof jQuery.support.option === "boolean", "jQuery.support.option is defined" );
+	});
 
 })();

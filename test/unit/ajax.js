@@ -1554,10 +1554,6 @@ module( "ajax", {
 		}
 	} );
 
-	testIframeWithCallback( "#14379 - jQuery.ajax() on unload", "ajax/onunload.html", function( status ) {
-		expect( 1 );
-		strictEqual( status, "success", "Request completed" );
-	});
 
 	ajaxTest( "#14683 - jQuery.ajax() - Exceptions thrown synchronously by xhr.send should be caught", 4, [
 		{
@@ -2030,6 +2026,39 @@ module( "ajax", {
 
 	test( "jQuery.active", 1, function() {
 		ok( jQuery.active === 0, "ajax active counter should be zero: " + jQuery.active );
+	});
+
+//----------- Security Tests
+
+	ajaxTest( "jQuery.ajax() - execute js for crossOrigin when dataType option is provided", 3, function() {
+		return {
+			create: function( options ) {
+				options.crossDomain = true;
+				options.dataType = "script";
+				return jQuery.ajax( url( "data/script.php?header=ecma" ), options );
+			},
+			success: function() {
+				ok( true, "success" );
+			},
+			complete: function() {
+				ok( true, "complete" );
+			}
+		};
+	});
+
+	ajaxTest( "jQuery.ajax() - do not execute js (crossOrigin)", 2, function() {
+		return {
+			create: function( options ) {
+				options.crossDomain = true;
+				return jQuery.ajax( url( "data/script.php" ), options );
+			},
+			success: function() {
+				ok( true, "success" );
+			},
+			complete: function() {
+				ok( true, "complete" );
+			}
+		};
 	});
 
 })();

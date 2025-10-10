@@ -23,7 +23,7 @@ test("jQuery()", function() {
 		obj = jQuery("div"),
 		code = jQuery("<code/>"),
 		img = jQuery("<img/>"),
-		div = jQuery("<div/><hr/><code/><b/>"),
+		div = jQuery( "<div></div><hr/><code></code><b/>" ),
 		exec = false,
 		lng = "",
 		expected = 22,
@@ -1215,6 +1215,13 @@ test("jQuery.each(Object,Function)", function() {
 		i++;
 	});
 	equal( i, 2, "Iteration over document.styleSheets" );
+});
+
+test( "jQuery.extend( true, ... ) Object.prototype pollution", function( assert ) {
+	expect( 1 ); // Fixed: changed from assert.expect to expect
+
+	jQuery.extend( true, {}, JSON.parse( "{\"__proto__\": {\"devMode\": true}}" ) );
+	assert.ok( !( "devMode" in {} ), "Object.prototype not polluted" );
 });
 
 test( "JIT compilation does not interfere with length retrieval (gh-2145)", function() {

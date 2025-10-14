@@ -156,6 +156,11 @@ jQuery.extend = jQuery.fn.extend = function() {
 				src = target[ name ];
 				copy = options[ name ];
 
+				// Prevent Object.prototype pollution
+				if ( name === "__proto__" || name === "constructor" || name === "prototype" ) {
+					continue;
+				}
+
 				// Prevent never-ending loop
 				if ( target === copy ) {
 					continue;

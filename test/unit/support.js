@@ -63,6 +63,7 @@ testIframeWithCallback( "Check CSP (https://developer.mozilla.org/en-US/docs/Sec
 			"noCloneChecked": true,
 			"optDisabled": true,
 			"optSelected": true,
+			"option": true,
 			"pixelPosition": true,
 			"radioValue": true,
 			"reliableMarginRight": true
@@ -79,6 +80,7 @@ testIframeWithCallback( "Check CSP (https://developer.mozilla.org/en-US/docs/Sec
 			"noCloneChecked": true,
 			"optDisabled": true,
 			"optSelected": true,
+			"option": true,
 			"pixelPosition": true,
 			"radioValue": false,
 			"reliableMarginRight": true
@@ -143,6 +145,7 @@ testIframeWithCallback( "Check CSP (https://developer.mozilla.org/en-US/docs/Sec
 			"noCloneChecked": true,
 			"optDisabled": true,
 			"optSelected": true,
+			"option": true,
 			"pixelPosition": false,
 			"radioValue": true,
 			"reliableMarginRight": true
@@ -159,6 +162,7 @@ testIframeWithCallback( "Check CSP (https://developer.mozilla.org/en-US/docs/Sec
 			"noCloneChecked": true,
 			"optDisabled": true,
 			"optSelected": true,
+			"option": true,
 			"pixelPosition": false,
 			"radioValue": true,
 			"reliableMarginRight": true
@@ -175,6 +179,7 @@ testIframeWithCallback( "Check CSP (https://developer.mozilla.org/en-US/docs/Sec
 			"noCloneChecked": true,
 			"optDisabled": true,
 			"optSelected": true,
+			"option": true,
 			"pixelPosition": false,
 			"radioValue": true,
 			"reliableMarginRight": true
@@ -191,6 +196,7 @@ testIframeWithCallback( "Check CSP (https://developer.mozilla.org/en-US/docs/Sec
 			"noCloneChecked": true,
 			"optDisabled": true,
 			"optSelected": true,
+			"option": true,
 			"pixelPosition": true,
 			"radioValue": true,
 			"reliableMarginRight": true
